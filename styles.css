@@ -28,26 +28,26 @@ main { padding: 68px 0 24px; }
 section { margin-bottom: 64px; }
 .intro {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 52px;
-  align-items: center;
-  padding: 34px 36px;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 28px;
   border: 1px solid rgba(207, 214, 220, 0.9);
   border-radius: 14px;
   background:
     radial-gradient(circle at 8% 10%, rgba(23, 74, 126, 0.08), transparent 34%),
     rgba(245, 247, 248, 0.72);
-  box-shadow: 0 18px 48px rgba(23, 33, 43, 0.08);
+  box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  margin-bottom: 70px;
+  margin-bottom: 48px;
 }
 .intro-profile { min-width: 0; text-align: center; }
 .intro-about { min-width: 0; }
 .profile-photo {
-  width: 210px;
-  aspect-ratio: 4 / 5;
-  margin: 0 auto 20px;
+  width: 180px;
+  aspect-ratio: 7 / 8;
+  margin: 0 auto;
   overflow: hidden;
   border: 1px solid #cfd6dc;
   border-radius: 8px;
@@ -62,9 +62,8 @@ section { margin-bottom: 64px; }
   object-fit: cover;
   object-position: 50% 28%;
 }
-.intro-profile h1 { margin-bottom: 7px; font-size: 34px; }
-.intro-profile .position { margin-bottom: 0; }
-.intro-profile .contact-links { justify-content: center; margin-top: 18px; }
+.intro-heading { margin-bottom: 18px; }
+.intro-heading h1 { margin: 0; font-size: 34px; line-height: 1; }
 .intro-about .bio {
   margin-bottom: 0;
   color: #2d3740;
@@ -83,9 +82,45 @@ h1 {
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
-.position { margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .bio { margin-bottom: 14px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font-size: 15px; }
+/* Contact button styling adapted from https://qin.ac/ .social-link. */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 0;
+  width: fit-content;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 8px;
+  color: var(--blue);
+  background: #e8eef5;
+  border: 1px solid #d3dfec;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  line-height: 1.2;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.contact-links a:hover {
+  color: var(--white);
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 74, 126, 0.16);
+  text-decoration: none;
+}
+.contact-links a:focus-visible {
+  outline: 3px solid rgba(23, 74, 126, 0.28);
+  outline-offset: 3px;
+  text-decoration: none;
+}
+.contact-links svg { display: block; width: 1em; height: 1em; color: inherit; opacity: 1; flex: 0 0 auto; }
 h2 {
   margin-bottom: 28px;
   padding-bottom: 8px;
@@ -175,18 +210,19 @@ footer p { margin: 0; }
   main, footer { width: min(calc(100% - 32px), var(--max-width)); }
   main { padding-top: 42px; }
   section { margin-bottom: 52px; }
-  .intro { grid-template-columns: 190px minmax(0, 1fr); gap: 32px; padding: 28px; }
-  .profile-photo { width: 176px; }
-  .intro-profile h1 { font-size: 30px; }
+  .intro { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 24px; }
+  .profile-photo { width: 150px; }
+  .intro-heading h1 { font-size: 30px; }
   .project { grid-template-columns: 300px minmax(0, 1fr); gap: 22px; }
   .project-grid { grid-template-columns: 1fr; }
   .entry-main.has-image { grid-template-columns: 1fr; gap: 16px; }
 }
 
 @media (max-width: 560px) {
-  .intro { grid-template-columns: 1fr; gap: 38px; padding: 28px 22px; }
-  .profile-photo { width: min(184px, 52vw); }
-  .intro-profile h1 { font-size: 32px; }
+  .intro { grid-template-columns: 1fr; gap: 22px; padding: 24px 22px; }
+  .profile-photo { width: min(160px, 46vw); aspect-ratio: 1; }
+  .intro-heading { text-align: center; }
+  .intro-heading h1 { font-size: 32px; }
   .project, .entry { grid-template-columns: 1fr; }
   .project-image-link { max-width: 100%; }
   .project .project-image { max-width: 100%; }
